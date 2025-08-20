@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event</title>
+    <style>
+        body {
+            background-color: burlywood;
+        }
+
+        .app {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .status {
+            padding: 40px;
+            min-width: 120px;
+            border-radius: 20px;
+            background-color: #eee;
+            text-align: center;
+            font-size: 80px;
+        }
+
+        .status.online {
+            border: 8px solid #41a700;
+            color: #e4e6e3;
+            background-color: #41a700;
+        }
+
+        .status.offline {
+            border: 8px solid #f15c4f;
+            color: #e2dbda;
+            background-color: #f15c4f;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <h1 class="status">Hello</h1>
+    </div>
+</body>
+<script>
+    function hasNetwork(online) {
+        const element = document.querySelector(".status");
+
+        if (online) {
+            element.classList.remove("offline"); //remove offline status and apply online styles
+            element.classList.add("online"); //add online status as per internet changes to online
+            element.innerText = "Online";
+        } else {
+            element.classList.remove("online"); //remove online status and apply offline styles
+            element.classList.add("offline"); //add offline status as per internet changes to offline
+            element.innerText = "Offline";
+        }
+    }
+    window.addEventListener("load", () => {
+        hasNetwork(navigator.onLine);
+
+        window.addEventListener("online", () => {
+            // Set hasNetwork to online when they change to online.
+            hasNetwork(true);
+        });
+
+        window.addEventListener("offline", () => {
+            // Set hasNetwork to offline when they change to offline.
+            hasNetwork(false);
+        });
+    });
+</script>
+
+</html>
