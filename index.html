@@ -2,77 +2,125 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>event</title>
-    <style>
-        body {
-            background-color: burlywood;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Status</title>
+  <style>
+    /* General reset & layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
 
-        .app {
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    body {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f0c27b, #4b1248);
+      transition: background 0.5s ease;
+    }
 
-        .status {
-            padding: 40px;
-            min-width: 120px;
-            border-radius: 20px;
-            background-color: #eee;
-            text-align: center;
-            font-size: 80px;
-        }
+    /* App container */
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 50px 70px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      transition: all 0.5s ease;
+    }
 
-        .status.online {
-            border: 8px solid #41a700;
-            color: #e4e6e3;
-            background-color: #41a700;
-        }
+    /* Status circle animation */
+    .status {
+      font-size: 80px;
+      padding: 40px 70px;
+      border-radius: 25px;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: white;
+      border: 8px solid transparent;
+      transition: all 0.5s ease, transform 0.3s ease-in-out;
+      animation: pulse 2s infinite;
+    }
 
-        .status.offline {
-            border: 8px solid #f15c4f;
-            color: #e2dbda;
-            background-color: #f15c4f;
-        }
-    </style>
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Online state */
+    .status.online {
+      border-color: #2ecc71;
+      background-color: #2ecc71;
+      box-shadow: 0 0 30px rgba(46, 204, 113, 0.6);
+    }
+
+    /* Offline state */
+    .status.offline {
+      border-color: #e74c3c;
+      background-color: #e74c3c;
+      box-shadow: 0 0 30px rgba(231, 76, 60, 0.6);
+    }
+
+    /* Status label below */
+    .message {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #fff;
+      opacity: 0.9;
+      transition: opacity 0.4s ease;
+    }
+  </style>
 </head>
 
 <body>
-    <div class="app">
-        <h1 class="status">Hello</h1>
-    </div>
-</body>
-<script>
+  <div class="app">
+    <h1 class="status">Checking...</h1>
+    <p class="message">Please wait while we check your connection</p>
+  </div>
+
+  <script>
     function hasNetwork(online) {
-        const element = document.querySelector(".status");
+      const element = document.querySelector(".status");
+      const message = document.querySelector(".message");
 
-        if (online) {
-            element.classList.remove("offline"); //remove offline status and apply online styles
-            element.classList.add("online"); //add online status as per internet changes to online
-            element.innerText = "Online";
-        } else {
-            element.classList.remove("online"); //remove online status and apply offline styles
-            element.classList.add("offline"); //add offline status as per internet changes to offline
-            element.innerText = "Offline";
-        }
+      if (online) {
+        element.classList.remove("offline");
+        element.classList.add("online");
+        element.innerText = "Online";
+        message.innerText = "You are connected to the Internet 🌐";
+      } else {
+        element.classList.remove("online");
+        element.classList.add("offline");
+        element.innerText = "Offline";
+        message.innerText = "You are currently offline ❌";
+      }
     }
+
     window.addEventListener("load", () => {
-        hasNetwork(navigator.onLine);
+      hasNetwork(navigator.onLine);
 
-        window.addEventListener("online", () => {
-            // Set hasNetwork to online when they change to online.
-            hasNetwork(true);
-        });
-
-        window.addEventListener("offline", () => {
-            // Set hasNetwork to offline when they change to offline.
-            hasNetwork(false);
-        });
+      window.addEventListener("online", () => hasNetwork(true));
+      window.addEventListener("offline", () => hasNetwork(false));
     });
-</script>
+  </script>
+</body>
 
 </html>
